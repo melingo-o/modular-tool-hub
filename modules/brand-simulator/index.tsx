@@ -6,44 +6,47 @@ import { ModuleDefinition } from '@/types/module';
 const BrandSimulatorComponent = () => {
   const [result, setResult] = useState<string | null>(null);
 
-  const handleSimulate = (e: React.FormEvent) => {
+  const handleSimulate = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // 실제로는 여기서 API 호출
+
+    // TODO: 실제 API 연동 시 호출 지점
     setTimeout(() => {
-      setResult(`
-        [분석 결과]
-        - 공구 적합도: A등급 (매우 높음)
-        - 예상 판매량: 500 ~ 800개
-        - 추천 인플루언서: 3040 주부 타겟 마이크로 인플루언서
-        - 예상 매출: 1,500만원 ~ 2,400만원
-      `);
-    }, 1000);
+      setResult(
+        [
+          '[분석 결과]',
+          '- 예상 ROAS: 480% (예시값)',
+          '- 예상 월 주문: 600 ~ 900건',
+          '- 추천 인플루언서: 3040 여성 · 뷰티/리빙 카테고리',
+          '- 예상 매출: 1,800만 ~ 2,700만원',
+        ].join('\n')
+      );
+    }, 600);
   };
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-md max-w-2xl mx-auto">
-      <h2 className="text-2xl font-bold mb-4">📈 공구 잠재력 시뮬레이터</h2>
+      <h2 className="text-2xl font-bold mb-4">광고 성과 시뮬레이터</h2>
       <form onSubmit={handleSimulate} className="space-y-4">
         <div>
           <label className="block font-medium">상품 URL</label>
-          <input type="text" className="w-full border p-2 rounded" placeholder="https://..." required />
+          <input type="url" className="w-full border p-2 rounded" placeholder="https://..." required />
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="block font-medium">카테고리</label>
-            <select className="w-full border p-2 rounded">
-              <option>식품</option>
-              <option>유아동</option>
-              <option>리빙</option>
+            <select className="w-full border p-2 rounded" defaultValue="beauty">
+              <option value="beauty">뷰티</option>
+              <option value="living">리빙</option>
+              <option value="food">푸드</option>
             </select>
           </div>
           <div>
-            <label className="block font-medium">판매가 (원)</label>
-            <input type="number" className="w-full border p-2 rounded" placeholder="30000" required />
+            <label className="block font-medium">월 예산 (원)</label>
+            <input type="number" className="w-full border p-2 rounded" placeholder="3000000" min={0} required />
           </div>
         </div>
         <button type="submit" className="w-full bg-blue-600 text-white p-3 rounded hover:bg-blue-700">
-          분석 시작
+          분석 실행
         </button>
       </form>
       {result && (
@@ -57,9 +60,9 @@ const BrandSimulatorComponent = () => {
 
 export const BrandSimulatorModule: ModuleDefinition = {
   id: 'brand-simulator',
-  slug: 'brand/simulator', // /tools/brand/simulator 로 매핑됨
-  title: '공구 잠재력 시뮬레이터',
-  description: '상품 URL만 넣으면 공구 적합도와 예상 매출을 AI가 예측해줍니다.',
+  slug: 'brand/simulator',
+  title: '광고 성과 시뮬레이터',
+  description: '상품 URL과 예산을 넣으면 ROAS, 주문, 매출, 추천 인플루언서까지 추정합니다.',
   role: 'brand',
   Component: BrandSimulatorComponent,
 };

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "rule-basic-shorts",
+    "name": "기본 쇼츠 컷 구조",
+    "description": "문제-공감-증명-시연-전후-CTA 구조",
+    "rules": {
+      "cuts": [
+        "problem",
+        "empathy",
+        "usp",
+        "proof",
+        "demo",
+        "beforeAfter",
+        "cta"
+      ],
+      "notes": "6~8컷 내에서 필요 시 보강 컷 추가"
+    }
+  },
+  {
+    "id": "rule-tone-empathy",
+    "name": "공감형 톤",
+    "description": "1인칭/감정 중심 톤 가이드",
+    "rules": {
+      "tone": ["공감", "일상 표현", "과장 금지"],
+      "forbidden": ["과장된 극적 표현", "공포 마케팅"]
+    }
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "scene-home-bath",
+    "category": "아기수건",
+    "situation": "목욕 후",
+    "babyAgeRange": "0-12m",
+    "personaTag": "초보",
+    "sceneText": "집 욕실에서 목욕 직후, 아기 목에 작은 타올을 두르고 얼굴을 톡톡 닦아줌",
+    "allowedProductTypes": ["손수건형 타올", "유아용 수건"],
+    "notes": "바구니/서랍/가방에서 꺼내는 장면 금지"
+  },
+  {
+    "id": "scene-stroller-walk",
+    "category": "유모차 액세서리",
+    "situation": "외출/산책",
+    "babyAgeRange": "6-18m",
+    "personaTag": "시간절약",
+    "sceneText": "유모차 손잡이에 오거나이저를 걸고, 음료/기저귀를 빠르게 꺼내 정리",
+    "allowedProductTypes": ["유모차 수납", "액세서리"],
+    "notes": "백팩처럼 메는 장면 금지"
+  }
+]

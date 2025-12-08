@@ -1,20 +1,18 @@
-/* app/globals.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@import "tailwindcss";
+@import "tailwindcss"; /* ✅ 이 한 줄로 Tailwind를 활성화합니다. */
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
+/* ❌ @theme inline { ... } (삭제됨: Next.js/PostCSS가 인식하지 못하는 규칙)
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+*/
 
 @media (prefers-color-scheme: dark) {
   :root {

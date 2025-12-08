@@ -1,26 +1,15 @@
-// app/influencer-tools/page.tsx
-import Link from 'next/link';
-import { getModulesByRole } from '../../modules'; 
+﻿"use client";
+import RoleToolGrid from "@/components/RoleToolGrid";
 
 export default function InfluencerToolsPage() {
-  // 'influencer' 역할의 모듈만 필터링합니다. (여기가 유일한 차이점)
-  const tools = getModulesByRole('influencer'); 
-
   return (
-    <div className="container mx-auto py-10 px-4">
-      <h1 className="text-3xl font-bold mb-8">🎨 인플루언서 전용 도구</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {tools.map((tool) => (
-          <Link 
-            key={tool.id} 
-            href={`/tools/${tool.slug}`}
-            className="block p-6 border rounded-xl hover:shadow-lg transition-shadow bg-white"
-          >
-            <div className="text-purple-600 font-bold text-sm mb-2 uppercase">{tool.role}</div>
-            <h3 className="text-xl font-bold mb-2">{tool.title}</h3>
-            <p className="text-gray-600">{tool.description}</p>
-          </Link>
-        ))}
+    <div className="container mx-auto py-10 px-4 space-y-6">
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold">인플루언서 도구</h1>
+        <p className="text-gray-600">브랜드와 협업을 빠르게 준비할 수 있는 도구 모음입니다.</p>
+      </div>
+      <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+        <RoleToolGrid role="influencer" accentClass="text-purple-600" />
       </div>
     </div>
   );

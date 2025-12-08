@@ -1,28 +1,50 @@
-// app/brand-tools/page.tsx
-import Link from 'next/link';
-// 중앙 레지스트리에서 필터링 함수를 가져옵니다.
-import { getModulesByRole } from '../../modules'; 
+﻿"use client";
+import { useMemo, useState } from "react";
+import BrandPhaseTabs from "@/components/BrandPhaseTabs";
+import ModuleCardList from "@/components/ModuleCardList";
+import { phasesConfig, PhaseConfig } from "./config";
+
+const visiblePhases = phasesConfig.filter((p) => p.status !== "hidden");
+const defaultPhaseId = visiblePhases.find((p) => p.status === "active")?.id || visiblePhases[0]?.id || "";
 
 export default function BrandToolsPage() {
-  // 'brand' 역할의 모듈만 필터링합니다.
-  const tools = getModulesByRole('brand'); 
+  const [activePhaseId, setActivePhaseId] = useState<string>(defaultPhaseId);
+
+  const activePhase: PhaseConfig | undefined = useMemo(
+    () => visiblePhases.find((p) => p.id === activePhaseId) || visiblePhases[0],
+    [activePhaseId],
+  );
+
+  if (!activePhase) {
+    return (
+      <div className="container mx-auto py-10 px-4">
+        <p className="mt-6 text-gray-600">표시할 페이즈가 없습니다. config를 확인하세요.</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="container mx-auto py-10 px-4">
-      <h1 className="text-3xl font-bold mb-8">🏢 브랜드 전용 도구</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {tools.map((tool) => (
-          <Link 
-            key={tool.id} 
-            // 모듈의 slug를 이용해 자동으로 라우팅합니다.
-            href={`/tools/${tool.slug}`} 
-            className="block p-6 border rounded-xl hover:shadow-lg transition-shadow bg-white"
-          >
-            <div className="text-blue-600 font-bold text-sm mb-2 uppercase">{tool.role}</div>
-            <h3 className="text-xl font-bold mb-2">{tool.title}</h3>
-            <p className="text-gray-600">{tool.description}</p>
-          </Link>
-        ))}
+    <div className="container mx-auto py-10 px-4 space-y-6">
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold">브랜드 도구</h1>
+        <p className="text-gray-600">
+          우리 브랜드의 상황에 맞춰 바로 써볼 수 있는 기능들입니다. 공구를 준비하고 실행하는 데 필요한 것만 모았어요.
+        </p>
+      </div>
+
+      <BrandPhaseTabs phases={visiblePhases} activePhaseId={activePhase.id} onChange={setActivePhaseId} />
+
+      <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="text-sm font-semibold text-indigo-600">{activePhase.title}</div>
+            <div className="text-gray-700 text-sm">{activePhase.description}</div>
+          </div>
+          <div className="text-xs text-gray-500">config 기반 렌더링 · 추가 시 config만 수정</div>
+        </div>
+        <div className="mt-4">
+          <ModuleCardList modules={activePhase.modules} />
+        </div>
       </div>
     </div>
   );
