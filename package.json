@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed:product-truth": "node scripts/seed-product-truth.js",
-    "test:content-direction": "ts-node --esm --transpile-only scripts/test-content-direction.ts"
+    "test:content-direction": "ts-node --esm --transpile-only scripts/test-content-direction.ts",
+    "auto:push": "powershell -ExecutionPolicy Bypass -File scripts/auto-push.ps1"
   },
   "dependencies": {
     "jsonrepair": "^3.13.1",
